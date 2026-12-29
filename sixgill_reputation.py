@@ -4,19 +4,18 @@
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 
-from phantom.action_result import ActionResult
-
 # Phantom App imports
 import phantom.app as phantom
-
-from sixgilldarkfeed_consts import *
-from sixgill_utils import SixgillUtils
+from phantom.action_result import ActionResult
 
 # Sixgill Libraries
 from sixgill.sixgill_enrich_client import SixgillEnrichClient
 
+from sixgill_utils import SixgillUtils
+from sixgilldarkfeed_consts import *
 
-class SixgillReputation(object):
+
+class SixgillReputation:
     def __init__(self, connector):
         """
         :param connector: CyberSixgillConnector

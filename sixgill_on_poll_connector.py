@@ -4,23 +4,23 @@
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 
-import phantom.app as phantom
-from phantom.action_result import ActionResult
+import re
 
-from sixgilldarkfeed_consts import *
-from sixgill_container import SixgillContainer
-from sixgill_artifact import SixgillArtifact
-from sixgill_utils import SixgillUtils
+import phantom.app as phantom
+import sixgill.sixgill_utils
+from phantom.action_result import ActionResult
 
 # Sixgill Libraries
 from sixgill.sixgill_constants import FeedStream
 from sixgill.sixgill_feed_client import SixgillFeedClient
-import sixgill.sixgill_utils
 
-import re
+from sixgill_artifact import SixgillArtifact
+from sixgill_container import SixgillContainer
+from sixgill_utils import SixgillUtils
+from sixgilldarkfeed_consts import *
 
 
-class SixgillOnPollConnector(object):
+class SixgillOnPollConnector:
     def __init__(self, connector):
         """
         :param connector: CyberSixgillConnector
@@ -209,7 +209,7 @@ class SixgillOnPollConnector(object):
             err = self._connector._get_error_message_from_exception(e)
             return action_result.set_status(
                 phantom.APP_ERROR,
-                "Error occurred while committing the indicator(s). {}".format(err),
+                f"Error occurred while committing the indicator(s). {err}",
             )
 
         return action_result.get_status()

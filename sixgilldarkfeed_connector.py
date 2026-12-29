@@ -5,27 +5,26 @@
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 
 # Python 3 Compatibility imports
-from __future__ import print_function, unicode_literals
 
 # Phantom App imports
+import json
+
 import phantom.app as phantom
 from phantom.base_connector import BaseConnector
 
-from sixgilldarkfeed_consts import *
-
-# Importing Test Connectivity Connector
-from sixgill_test_connectivity_connector import SixgillTestConnectivityConnector
 from sixgill_on_poll_connector import SixgillOnPollConnector
 from sixgill_reputation import SixgillReputation
 
-import json
+# Importing Test Connectivity Connector
+from sixgill_test_connectivity_connector import SixgillTestConnectivityConnector
+from sixgilldarkfeed_consts import *
 
 
 class SixgillDarkfeedConnector(BaseConnector):
     def __init__(self):
 
         # Call the BaseConnectors init first
-        super(SixgillDarkfeedConnector, self).__init__()
+        super().__init__()
 
         self._state = None
 
@@ -57,9 +56,9 @@ class SixgillDarkfeedConnector(BaseConnector):
 
         try:
             if error_code in ERR_CODE_MSG:
-                error_text = "Error Message: {0}".format(error_msg)
+                error_text = f"Error Message: {error_msg}"
             else:
-                error_text = "Error Code: {0}. Error Message: {1}".format(error_code, error_msg)
+                error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
             self.debug_print(PARSE_ERR_MSG)
             error_text = PARSE_ERR_MSG
@@ -100,8 +99,9 @@ class SixgillDarkfeedConnector(BaseConnector):
 
 
 def main():
-    import pudb
     import argparse
+
+    import pudb
     import requests
 
     pudb.set_trace()

@@ -4,14 +4,15 @@
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 
-from sixgilldarkfeed_consts import *
-from sixgill_utils import SixgillUtils
-
-import requests
 import json
 
+import requests
 
-class SixgillContainer(object):
+from sixgill_utils import SixgillUtils
+from sixgilldarkfeed_consts import *
+
+
+class SixgillContainer:
     def __init__(self, connector):
         """
         :param connector: CyberSixgillConnector

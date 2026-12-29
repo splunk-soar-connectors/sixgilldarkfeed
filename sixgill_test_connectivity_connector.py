@@ -5,16 +5,16 @@
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 
 import phantom.app as phantom
+from phantom.action_result import ActionResult
 
 # Sixgill Libraries
 from sixgill.sixgill_base_client import SixgillBaseClient
 from sixgill.sixgill_exceptions import AuthException
 
 from sixgilldarkfeed_consts import *
-from phantom.action_result import ActionResult
 
 
-class SixgillTestConnectivityConnector(object):
+class SixgillTestConnectivityConnector:
     def __init__(self, connector):
         """
         :param connector: SIXGILL
@@ -47,5 +47,5 @@ class SixgillTestConnectivityConnector(object):
             return action_result.set_status(phantom.APP_ERROR, SIXGILL_TEST_CONNECTIVITY_MSG_FAIL)
         except Exception as e:
             err = self._connector._get_error_message_from_exception(e)
-            self._connector.debug_print("Error message: {}".format(err))
+            self._connector.debug_print(f"Error message: {err}")
             return action_result.set_status(phantom.APP_ERROR, SIXGILL_TEST_CONNECTIVITY_MSG_FAIL)
