@@ -33,7 +33,7 @@ class SixgillContainer(object):
         phantom_serverity_transform = SixgillUtils(self._connector)
         container = dict()
         container["label"] = self._container_label
-        container["name"] = f'Sixgill Darkfeed - {indicator.get("description")}'
+        container["name"] = f"Sixgill Darkfeed - {indicator.get('description')}"
         if "sixgill_severity" in indicator:
             severity, sensitivity = phantom_serverity_transform.ds_to_phantom_severity_transform(
                 indicator.get("sixgill_severity")
@@ -51,7 +51,9 @@ class SixgillContainer(object):
     def update_container(self, container_id, container, verify_ssl):
         container = json.dumps(container, indent=4)
         query_url = f"{self._connector._get_phantom_base_url()}{REST_CONTAINER_API}{container_id}"
-        update_event = requests.post(query_url, headers=self._headers, verify=verify_ssl, data=container)
+        update_event = requests.post(
+            query_url, headers=self._headers, verify=verify_ssl, data=container
+        )
         return update_event
 
     def delete_container(self, container_id, verify_ssl):

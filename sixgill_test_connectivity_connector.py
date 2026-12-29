@@ -39,7 +39,9 @@ class SixgillTestConnectivityConnector(object):
         try:
             if sixgill_valid_credentials._get_access_token():
                 self._connector.save_progress(SIXGILL_TEST_CONNECTIVITY_MSG_PASS)
-                return action_result.set_status(phantom.APP_SUCCESS, SIXGILL_TEST_CONNECTIVITY_MSG_PASS)
+                return action_result.set_status(
+                    phantom.APP_SUCCESS, SIXGILL_TEST_CONNECTIVITY_MSG_PASS
+                )
             return action_result.set_status(phantom.APP_ERROR, SIXGILL_TEST_CONNECTIVITY_MSG_FAIL)
         except AuthException:
             return action_result.set_status(phantom.APP_ERROR, SIXGILL_TEST_CONNECTIVITY_MSG_FAIL)

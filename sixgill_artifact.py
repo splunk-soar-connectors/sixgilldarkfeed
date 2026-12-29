@@ -42,7 +42,9 @@ class SixgillArtifact(object):
         if SIXGILL_FEED_VALID_FROM in indicator:
             artifact["start_time"] = indicator.get(SIXGILL_FEED_VALID_FROM)
         if SIXGILL_FEED_ID in indicator:
-            artifact["source_data_identifier"] = sixgill_utils.sixgill_delimit_id(indicator.get(SIXGILL_FEED_ID))
+            artifact["source_data_identifier"] = sixgill_utils.sixgill_delimit_id(
+                indicator.get(SIXGILL_FEED_ID)
+            )
         artifact["tags"] = sixgill_utils.get_labels(indicator)
         if SIXGILL_INDICATOR_TYPE in indicator_dict:
             indicator_type = indicator_dict.get(SIXGILL_INDICATOR_TYPE).replace("-", "")
@@ -64,7 +66,9 @@ class SixgillArtifact(object):
     def update_artifact(self, artifact_id, artifact, verify_ssl):
         artifact = json.dumps(artifact[0], indent=4)
         query_url = f"{self._connector._get_phantom_base_url()}{REST_ARTIFACT_API}{artifact_id}"
-        update_artifact = requests.post(query_url, headers=self._headers, verify=verify_ssl, data=artifact)
+        update_artifact = requests.post(
+            query_url, headers=self._headers, verify=verify_ssl, data=artifact
+        )
         return update_artifact
 
     def delete_artifact(self, artifact_id, verify_ssl):

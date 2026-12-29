@@ -35,7 +35,7 @@ class SixgillDarkfeedConnector(BaseConnector):
         self._base_url = None
 
     def _get_error_message_from_exception(self, e):
-        """ This method is used to get appropriate error messages from the exception.
+        """This method is used to get appropriate error messages from the exception.
         :param e: Exception object
         :return: error message
         """
@@ -94,7 +94,9 @@ class SixgillDarkfeedConnector(BaseConnector):
             actor_reputation_connector = SixgillReputation(self)
             return actor_reputation_connector.actor_reputation(param)
         else:
-            return self.set_status(phantom.APP_ERROR, SIXGILL_ACTION_NOT_SUPPORTED.format(action_id))
+            return self.set_status(
+                phantom.APP_ERROR, SIXGILL_ACTION_NOT_SUPPORTED.format(action_id)
+            )
 
 
 def main():
@@ -117,7 +119,6 @@ def main():
     password = args.password
 
     if username is not None and password is None:
-
         # User specified a username but not a password, so ask
         import getpass
 

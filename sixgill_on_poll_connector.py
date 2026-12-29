@@ -50,10 +50,14 @@ class SixgillOnPollConnector(object):
         Returns:
             list -- Key, Value pair of the retrived IOC's
         """
-        stix_regex_parser = re.compile(r"([\w-]+?):(\w.+?) (?:[!><]?=|IN|MATCHES|LIKE) '(.*?)' *[OR|AND|FOLLOWEDBY]?")
+        stix_regex_parser = re.compile(
+            r"([\w-]+?):(\w.+?) (?:[!><]?=|IN|MATCHES|LIKE) '(.*?)' *[OR|AND|FOLLOWEDBY]?"
+        )
         indicator_list = []
         if "pattern" in indicator:
-            for indicator_type, sub_type, value in stix_regex_parser.findall(indicator.get("pattern")):
+            for indicator_type, sub_type, value in stix_regex_parser.findall(
+                indicator.get("pattern")
+            ):
                 indicator_dict = {}
                 if indicator_type == "file":
                     if "MD5" in sub_type:
@@ -113,11 +117,15 @@ class SixgillOnPollConnector(object):
         if len(indicator_object) > 2:
             for indicator in indicator_object:
                 if sixgill.sixgill_utils.is_indicator(indicator):
-                    self._indicator_id = sixgill_utils.sixgill_delimit_id(indicator.get(SIXGILL_FEED_ID))
+                    self._indicator_id = sixgill_utils.sixgill_delimit_id(
+                        indicator.get(SIXGILL_FEED_ID)
+                    )
                     try:
                         indicator_list = self._sixgill_get_sixgill_pattern_type(indicator)
                     except:
-                        self._connector.debug_print("Error occurred while processing sixgill indicator")
+                        self._connector.debug_print(
+                            "Error occurred while processing sixgill indicator"
+                        )
                     container = sixgill_container.prepare_container(indicator)
 
                     # Search the phantom if the indicator from API does exist in the phantom SOAR platform
@@ -128,13 +136,19 @@ class SixgillOnPollConnector(object):
                             if len(feed_dict) > 0:
                                 break
                         except:
-                            self._connector.debug_print("Error occurred while searching for the feed")
+                            self._connector.debug_print(
+                                "Error occurred while searching for the feed"
+                            )
 
                     if feed_dict:
                         try:
                             # If the indicator includes a "revoked" = true flag, the indicator will get deleted from the phantom SOAR platform
                             sixgill_utils.delete_event(
-                                feed_dict, indicator, sixgill_container, sixgill_artifact, self._verify_ssl
+                                feed_dict,
+                                indicator,
+                                sixgill_container,
+                                sixgill_artifact,
+                                self._verify_ssl,
                             )
                             # Update the event and the artifact if the source ID of the indicator exists in phantom SOAR platform
                             sixgill_utils.update_event(
@@ -147,26 +161,37 @@ class SixgillOnPollConnector(object):
                                 self._verify_ssl,
                             )
                         except:
-                            self._connector.debug_print("Error occurred while deleting or updating the event")
+                            self._connector.debug_print(
+                                "Error occurred while deleting or updating the event"
+                            )
                         action_result.set_status(phantom.APP_SUCCESS)
                     else:
                         try:
                             # Ingest the indicator in to the phantom if the indicator does not exist in the phantom SOAR platform
-                            container_status, container_message, container_id = self._connector.save_container(container)
+                            container_status, container_message, container_id = (
+                                self._connector.save_container(container)
+                            )
                         except:
-                            self._connector.debug_print("Error occurred while creating the container")
+                            self._connector.debug_print(
+                                "Error occurred while creating the container"
+                            )
 
                         if container_status == phantom.APP_SUCCESS:
                             for indicator_dict in indicator_list:
                                 try:
                                     artifacts = sixgill_artifact.prepare_artifact(
-                                        container_id, container["severity"], indicator, indicator_dict
+                                        container_id,
+                                        container["severity"],
+                                        indicator,
+                                        indicator_dict,
                                     )
-                                    artifact_status, artifact_message, artifact_id_list = self._connector.save_artifacts(
-                                        artifacts
+                                    artifact_status, artifact_message, artifact_id_list = (
+                                        self._connector.save_artifacts(artifacts)
                                     )
                                 except:
-                                    self._connector.debug_print("Error occurred while creating the artifact")
+                                    self._connector.debug_print(
+                                        "Error occurred while creating the artifact"
+                                    )
                             action_result.set_status(phantom.APP_SUCCESS)
                         else:
                             # Return error status if the indicator didn't get ingested
@@ -182,6 +207,9 @@ class SixgillOnPollConnector(object):
             darkfeed_client.commit_indicators()
         except Exception as e:
             err = self._connector._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, "Error occurred while committing the indicator(s). {}".format(err))
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                "Error occurred while committing the indicator(s). {}".format(err),
+            )
 
         return action_result.get_status()

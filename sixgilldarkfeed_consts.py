@@ -11,7 +11,9 @@ SIXGILL_VERIFY_SSL = "verify_ssl"
 AUTH_TOKEN = "phantom_auth_token"
 SIXGILL_CHANNEL_ID = "d6803eff87582a695d5630f1a52152bf"
 
-SIXGILL_TEST_CONNECTIVITY_MSG = "Testing Configured Cybersixgill Darkfeed API Credentials in the Asset Settings"
+SIXGILL_TEST_CONNECTIVITY_MSG = (
+    "Testing Configured Cybersixgill Darkfeed API Credentials in the Asset Settings"
+)
 SIXGILL_TEST_CONNECTIVITY_MSG_PASS = "Connectivity Test Passed"
 SIXGILL_TEST_CONNECTIVITY_MSG_FAIL = "Connectivity Test Failed"
 
@@ -110,7 +112,9 @@ SIXGILL_DOMAIN = "domain"
 
 # Constants relating to '_get_error_message_from_exception'
 ERR_CODE_MSG = "Error code unavailable"
-ERR_MSG_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+ERR_MSG_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 PARSE_ERR_MSG = "Unable to parse the error message. Please check the asset configuration and|or action parameters"
 
 SIXGILL_ACTION_NOT_SUPPORTED = "The requested action {} is not supported"

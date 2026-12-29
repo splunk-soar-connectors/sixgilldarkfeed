@@ -62,19 +62,31 @@ class SixgillUtils(object):
         return label_list
 
     def update_event(
-        self, feed_dict, indicator_list, indicator, prepare_container, sixgill_container, sixgill_artifact, verify_ssl
+        self,
+        feed_dict,
+        indicator_list,
+        indicator,
+        prepare_container,
+        sixgill_container,
+        sixgill_artifact,
+        verify_ssl,
     ):
         if CONTAINER in feed_dict:
             container_id = feed_dict.get(CONTAINER)
             for count in range(int(TRY_AGAIN)):
-                update_container = sixgill_container.update_container(container_id, prepare_container, verify_ssl)
+                update_container = sixgill_container.update_container(
+                    container_id, prepare_container, verify_ssl
+                )
                 if update_container is not None and update_container.status_code == 200:
                     break
             for artifact_id in feed_dict.get(ARTIFACT_LIST):
                 if SEVERTITY in prepare_container:
                     for indicator_dict in indicator_list:
                         prepare_artifact = sixgill_artifact.prepare_artifact(
-                            container_id, prepare_container.get(SEVERTITY), indicator, indicator_dict
+                            container_id,
+                            prepare_container.get(SEVERTITY),
+                            indicator,
+                            indicator_dict,
                         )
                         for count in range(int(TRY_AGAIN)):
                             update_artifact = sixgill_artifact.update_artifact(
@@ -92,7 +104,9 @@ class SixgillUtils(object):
                     if delete_artifact is not None and delete_artifact.status_code == 200:
                         break
             for count in range(int(TRY_AGAIN)):
-                delete_container = sixgill_container.delete_container(feed_dict[CONTAINER], verify_ssl)
+                delete_container = sixgill_container.delete_container(
+                    feed_dict[CONTAINER], verify_ssl
+                )
                 if delete_container is not None and delete_container.status_code == 200:
                     break
 
@@ -105,10 +119,14 @@ class SixgillUtils(object):
         Returns:
             list -- Key, Value pair of the retrived IOC's
         """
-        stix_regex_parser = re.compile(r"([\w-]+?):(\w.+?) (?:[!><]?=|IN|MATCHES|LIKE) '(.*?)' *[OR|AND|FOLLOWEDBY]?")
+        stix_regex_parser = re.compile(
+            r"([\w-]+?):(\w.+?) (?:[!><]?=|IN|MATCHES|LIKE) '(.*?)' *[OR|AND|FOLLOWEDBY]?"
+        )
         indicator_list = []
         if "pattern" in indicator:
-            for indicator_type, sub_type, value in stix_regex_parser.findall(indicator.get("pattern")):
+            for indicator_type, sub_type, value in stix_regex_parser.findall(
+                indicator.get("pattern")
+            ):
                 indicator_dict = {}
                 if indicator_type == "file":
                     if "MD5" in sub_type:
@@ -145,10 +163,12 @@ class SixgillUtils(object):
             enrich_indicator_dict["sixgill_confidence"] = indicator.get("sixgill_confidence")
             enrich_indicator_dict["sixgill_feedid"] = indicator.get("sixgill_feedid")
             enrich_indicator_dict["sixgill_feedname"] = indicator.get("sixgill_feedname")
-            enrich_indicator_dict["sixgill_post_virustotallink"] = indicator.get("sixgill_post_virustotallink")
-            enrich_indicator_dict[
-                "sixgill_postid"
-            ] = f"https://portal.cybersixgill.com/#/search?q=_id:{indicator.get(SIXGILL_FEED_POSTID)}"
+            enrich_indicator_dict["sixgill_post_virustotallink"] = indicator.get(
+                "sixgill_post_virustotallink"
+            )
+            enrich_indicator_dict["sixgill_postid"] = (
+                f"https://portal.cybersixgill.com/#/search?q=_id:{indicator.get(SIXGILL_FEED_POSTID)}"
+            )
             enrich_indicator_dict["sixgill_posttitle"] = indicator.get("sixgill_posttitle")
             enrich_indicator_dict["sixgill_source"] = indicator.get("sixgill_source")
             enrich_indicator_dict["valid_from"] = indicator.get("valid_from")
@@ -160,7 +180,9 @@ class SixgillUtils(object):
                 data = []
                 for mitre_vt_key, mitre_vt_value in value.items():
                     if mitre_vt_key is not None and mitre_vt_value is not None:
-                        data.append(f'{mitre_vt_key.replace(" ", "_")}:{mitre_vt_value.replace(" ", "_")}')
+                        data.append(
+                            f"{mitre_vt_key.replace(' ', '_')}:{mitre_vt_value.replace(' ', '_')}"
+                        )
                 enrich_indicator_dict[key] = data
         return enrich_indicator_dict
 
@@ -168,7 +190,10 @@ class SixgillUtils(object):
         mitre_vt = dict()
         if SIXGILL_FEED_EXTERNAL_REFERENCE in indicator:
             for mitre in indicator.get(SIXGILL_FEED_EXTERNAL_REFERENCE):
-                if SIXGILL_FEED_SOURCENAME in mitre and mitre.get(SIXGILL_FEED_SOURCENAME) == MITRE_ATTACK:
+                if (
+                    SIXGILL_FEED_SOURCENAME in mitre
+                    and mitre.get(SIXGILL_FEED_SOURCENAME) == MITRE_ATTACK
+                ):
                     mitre_vt["Mitre_Pattern"] = {
                         SIXGILL_MITRE_ATTACK_TATIC: mitre.get(MITRE_ATTACK_TATIC),
                         SIXGILL_MITRE_ATTACK_TATIC_ID: mitre.get(MITRE_ATTACK_TATIC_ID),
@@ -177,7 +202,10 @@ class SixgillUtils(object):
                         SIXGILL_MITRE_ATTACK_TECHNIQUE_ID: mitre.get(MITRE_ATTACK_TECHNIQUE_ID),
                         SIXGILL_MITRE_ATTACK_TECHNIQUE_URL: mitre.get(MITRE_ATTACK_TECHNIQUE_URL),
                     }
-                if SIXGILL_FEED_SOURCENAME in mitre and mitre.get(SIXGILL_FEED_SOURCENAME) == VIRUSTOTAL:
+                if (
+                    SIXGILL_FEED_SOURCENAME in mitre
+                    and mitre.get(SIXGILL_FEED_SOURCENAME) == VIRUSTOTAL
+                ):
                     mitre_vt["Virus_Total"] = {
                         SIXGILL_VIRUSTOTAL_POSITIVE_RATE: mitre.get(VIRUSTOTAL_POSITIVE_RATE),
                         SIXGILL_VIRUSTOTAL_URL: mitre.get(VIRUSTOTAL_URL),
