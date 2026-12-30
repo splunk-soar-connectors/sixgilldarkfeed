@@ -11,8 +11,8 @@ from phantom.action_result import ActionResult
 # Sixgill Libraries
 from sixgill.sixgill_enrich_client import SixgillEnrichClient
 
+import sixgilldarkfeed_consts as consts
 from sixgill_utils import SixgillUtils
-from sixgilldarkfeed_consts import *
 
 
 class SixgillReputation:
@@ -23,9 +23,9 @@ class SixgillReputation:
         self._connector = connector
         config = connector.get_config()
 
-        self._sixgill_client_id = config[SIXGILL_API_ID_CFG]
-        self._sixgill_api_secret_key = config[SIXGILL_API_SECRET_KEY_CFG]
-        self._sixgill_phantom_channel_id = SIXGILL_CHANNEL_ID
+        self._sixgill_client_id = config[consts.SIXGILL_API_ID_CFG]
+        self._sixgill_api_secret_key = config[consts.SIXGILL_API_SECRET_KEY_CFG]
+        self._sixgill_phantom_channel_id = consts.SIXGILL_CHANNEL_ID
         self._enrich_client = self._enrich_indicator_object()
 
     def _enrich_indicator_object(self):
@@ -72,9 +72,9 @@ class SixgillReputation:
 
         self._connector.debug_print(param)
         self._connector.add_action_result(action_result)
-        self._ip = param[SIXGILL_IP]
+        self._ip = param[consts.SIXGILL_IP]
 
-        return self._enrich(SIXGILL_IP, self._ip, action_result)
+        return self._enrich(consts.SIXGILL_IP, self._ip, action_result)
 
     def url_reputation(self, param):
         """This method Query the Sixgill Darkfeed for a specific URL and receive all IOCs matching that URL.
@@ -89,9 +89,9 @@ class SixgillReputation:
 
         self._connector.debug_print(param)
         self._connector.add_action_result(action_result)
-        self._url = param[SIXGILL_URL]
+        self._url = param[consts.SIXGILL_URL]
 
-        return self._enrich(SIXGILL_URL, self._url, action_result)
+        return self._enrich(consts.SIXGILL_URL, self._url, action_result)
 
     def hash_reputation(self, param):
         """This method Query the Sixgill Darkfeed for a specific hash and receive all IOCs matching that hash.
@@ -106,9 +106,9 @@ class SixgillReputation:
 
         self._connector.debug_print(param)
         self._connector.add_action_result(action_result)
-        self._hash = param[SIXGILL_HASH]
+        self._hash = param[consts.SIXGILL_HASH]
 
-        return self._enrich(SIXGILL_HASH, self._hash, action_result)
+        return self._enrich(consts.SIXGILL_HASH, self._hash, action_result)
 
     def domain_reputation(self, param):
         """This method Query the Sixgill Darkfeed for a specific domain and receive all IOCs matching that domain.
@@ -123,9 +123,9 @@ class SixgillReputation:
 
         self._connector.debug_print(param)
         self._connector.add_action_result(action_result)
-        self._domain = param[SIXGILL_DOMAIN]
+        self._domain = param[consts.SIXGILL_DOMAIN]
 
-        return self._enrich(SIXGILL_DOMAIN, self._domain, action_result)
+        return self._enrich(consts.SIXGILL_DOMAIN, self._domain, action_result)
 
     def postid_reputation(self, param):
         """This method Query the Sixgill Darkfeed for a specific Sixgill post ID
@@ -141,7 +141,7 @@ class SixgillReputation:
 
         self._connector.debug_print(param)
         self._connector.add_action_result(action_result)
-        self._postid_value = param[SIXGILL_POSTID]
+        self._postid_value = param[consts.SIXGILL_POSTID]
 
         try:
             enrich_indicators = self._enrich_client.enrich_postid(self._postid_value)
@@ -164,7 +164,7 @@ class SixgillReputation:
 
         self._connector.debug_print(param)
         self._connector.add_action_result(action_result)
-        self._actor_value = param[SIXGILL_ACTOR]
+        self._actor_value = param[consts.SIXGILL_ACTOR]
 
         try:
             enrich_indicators = self._enrich_client.enrich_actor(self._actor_value)

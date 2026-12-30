@@ -12,12 +12,12 @@ import json
 import phantom.app as phantom
 from phantom.base_connector import BaseConnector
 
+import sixgilldarkfeed_consts as consts
 from sixgill_on_poll_connector import SixgillOnPollConnector
 from sixgill_reputation import SixgillReputation
 
 # Importing Test Connectivity Connector
 from sixgill_test_connectivity_connector import SixgillTestConnectivityConnector
-from sixgilldarkfeed_consts import *
 
 
 class SixgillDarkfeedConnector(BaseConnector):
@@ -45,23 +45,23 @@ class SixgillDarkfeedConnector(BaseConnector):
                     error_code = e.args[0]
                     error_msg = e.args[1]
                 elif len(e.args) == 1:
-                    error_code = ERR_CODE_MSG
+                    error_code = consts.ERR_CODE_MSG
                     error_msg = e.args[0]
             else:
-                error_code = ERR_CODE_MSG
-                error_msg = ERR_MSG_UNAVAILABLE
+                error_code = consts.ERR_CODE_MSG
+                error_msg = consts.ERR_MSG_UNAVAILABLE
         except:
-            error_code = ERR_CODE_MSG
-            error_msg = ERR_MSG_UNAVAILABLE
+            error_code = consts.ERR_CODE_MSG
+            error_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
-            if error_code in ERR_CODE_MSG:
+            if error_code in consts.ERR_CODE_MSG:
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
-            self.debug_print(PARSE_ERR_MSG)
-            error_text = PARSE_ERR_MSG
+            self.debug_print(consts.PARSE_ERR_MSG)
+            error_text = consts.PARSE_ERR_MSG
 
         return error_text
 
@@ -94,7 +94,7 @@ class SixgillDarkfeedConnector(BaseConnector):
             return actor_reputation_connector.actor_reputation(param)
         else:
             return self.set_status(
-                phantom.APP_ERROR, SIXGILL_ACTION_NOT_SUPPORTED.format(action_id)
+                phantom.APP_ERROR, consts.SIXGILL_ACTION_NOT_SUPPORTED.format(action_id)
             )
 
 

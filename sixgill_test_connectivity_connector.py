@@ -11,7 +11,7 @@ from phantom.action_result import ActionResult
 from sixgill.sixgill_base_client import SixgillBaseClient
 from sixgill.sixgill_exceptions import AuthException
 
-from sixgilldarkfeed_consts import *
+import sixgilldarkfeed_consts as consts
 
 
 class SixgillTestConnectivityConnector:
@@ -22,14 +22,14 @@ class SixgillTestConnectivityConnector:
         self._connector = connector
 
         config = connector.get_config()
-        self._sixgill_client_id = config[SIXGILL_API_ID_CFG]
-        self._sixgill_api_secret_key = config[SIXGILL_API_SECRET_KEY_CFG]
-        self._verify_ssl = config[SIXGILL_VERIFY_SSL]
-        self._sixgill_phantom_channel_id = SIXGILL_CHANNEL_ID
+        self._sixgill_client_id = config[consts.SIXGILL_API_ID_CFG]
+        self._sixgill_api_secret_key = config[consts.SIXGILL_API_SECRET_KEY_CFG]
+        self._verify_ssl = config[consts.SIXGILL_VERIFY_SSL]
+        self._sixgill_phantom_channel_id = consts.SIXGILL_CHANNEL_ID
 
     def test_connectivity(self):
         action_result = self._connector.add_action_result(ActionResult(dict()))
-        self._connector.save_progress(SIXGILL_TEST_CONNECTIVITY_MSG)
+        self._connector.save_progress(consts.SIXGILL_TEST_CONNECTIVITY_MSG)
         sixgill_valid_credentials = SixgillBaseClient(
             self._sixgill_client_id,
             self._sixgill_api_secret_key,
@@ -38,14 +38,20 @@ class SixgillTestConnectivityConnector:
         )
         try:
             if sixgill_valid_credentials._get_access_token():
-                self._connector.save_progress(SIXGILL_TEST_CONNECTIVITY_MSG_PASS)
+                self._connector.save_progress(consts.SIXGILL_TEST_CONNECTIVITY_MSG_PASS)
                 return action_result.set_status(
-                    phantom.APP_SUCCESS, SIXGILL_TEST_CONNECTIVITY_MSG_PASS
+                    phantom.APP_SUCCESS, consts.SIXGILL_TEST_CONNECTIVITY_MSG_PASS
                 )
-            return action_result.set_status(phantom.APP_ERROR, SIXGILL_TEST_CONNECTIVITY_MSG_FAIL)
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.SIXGILL_TEST_CONNECTIVITY_MSG_FAIL
+            )
         except AuthException:
-            return action_result.set_status(phantom.APP_ERROR, SIXGILL_TEST_CONNECTIVITY_MSG_FAIL)
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.SIXGILL_TEST_CONNECTIVITY_MSG_FAIL
+            )
         except Exception as e:
             err = self._connector._get_error_message_from_exception(e)
             self._connector.debug_print(f"Error message: {err}")
-            return action_result.set_status(phantom.APP_ERROR, SIXGILL_TEST_CONNECTIVITY_MSG_FAIL)
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.SIXGILL_TEST_CONNECTIVITY_MSG_FAIL
+            )

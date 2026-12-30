@@ -8,8 +8,8 @@ import json
 
 import requests
 
+import sixgilldarkfeed_consts as consts
 from sixgill_utils import SixgillUtils
-from sixgilldarkfeed_consts import *
 
 
 class SixgillContainer:
@@ -21,7 +21,7 @@ class SixgillContainer:
         config = connector.get_config()
 
         self._container_label = config["ingest"]["container_label"]
-        self._headers = {"ph-auth-token": config[AUTH_TOKEN]}
+        self._headers = {"ph-auth-token": config[consts.AUTH_TOKEN]}
         # self._headers = {"ph-auth-token": AUTH_TOKEN}
 
     def prepare_container(self, indicator):
@@ -42,22 +42,26 @@ class SixgillContainer:
             container["severity"] = severity
             container["sensitivity"] = sensitivity
         else:
-            container["severity"] = DEFAULT_SEVERITY
-            container["sensitivity"] = DEFAULT_SENSITIVITY
-        container["status"] = SIXGILL_INDICATOR_STATUS
-        container["event_type"] = PHANTOM_EVENT_TYPE
+            container["severity"] = consts.DEFAULT_SEVERITY
+            container["sensitivity"] = consts.DEFAULT_SENSITIVITY
+        container["status"] = consts.SIXGILL_INDICATOR_STATUS
+        container["event_type"] = consts.PHANTOM_EVENT_TYPE
         container["ingest_app_id"] = self._connector.get_app_id()
         return container
 
     def update_container(self, container_id, container, verify_ssl):
         container = json.dumps(container, indent=4)
-        query_url = f"{self._connector._get_phantom_base_url()}{REST_CONTAINER_API}{container_id}"
+        query_url = (
+            f"{self._connector._get_phantom_base_url()}{consts.REST_CONTAINER_API}{container_id}"
+        )
         update_event = requests.post(
             query_url, headers=self._headers, verify=verify_ssl, data=container
         )
         return update_event
 
     def delete_container(self, container_id, verify_ssl):
-        query_url = f"{self._connector._get_phantom_base_url()}{REST_CONTAINER_API}{container_id}"
+        query_url = (
+            f"{self._connector._get_phantom_base_url()}{consts.REST_CONTAINER_API}{container_id}"
+        )
         delete_event = requests.delete(query_url, headers=self._headers, verify=verify_ssl)
         return delete_event

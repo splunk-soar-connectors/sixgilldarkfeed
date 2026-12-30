@@ -14,10 +14,10 @@ from phantom.action_result import ActionResult
 from sixgill.sixgill_constants import FeedStream
 from sixgill.sixgill_feed_client import SixgillFeedClient
 
+import sixgilldarkfeed_consts as consts
 from sixgill_artifact import SixgillArtifact
 from sixgill_container import SixgillContainer
 from sixgill_utils import SixgillUtils
-from sixgilldarkfeed_consts import *
 
 
 class SixgillOnPollConnector:
@@ -29,13 +29,13 @@ class SixgillOnPollConnector:
         config = connector.get_config()
 
         # Reading the user configured values
-        self._sixgill_client_id = config[SIXGILL_API_ID_CFG]
-        self._sixgill_api_secret_key = config[SIXGILL_API_SECRET_KEY_CFG]
-        self._verify_ssl = config[SIXGILL_VERIFY_SSL]
+        self._sixgill_client_id = config[consts.SIXGILL_API_ID_CFG]
+        self._sixgill_api_secret_key = config[consts.SIXGILL_API_SECRET_KEY_CFG]
+        self._verify_ssl = config[consts.SIXGILL_VERIFY_SSL]
         self._container_label = config["ingest"]["container_label"]
 
         # Passing the channel ID from the const
-        self._sixgill_phantom_channel_id = SIXGILL_CHANNEL_ID
+        self._sixgill_phantom_channel_id = consts.SIXGILL_CHANNEL_ID
 
         # Setting the default Sixgill Darkfeed intelligence ingestion to 2000
         # Change this value if you need to ingest more indicators in a single poll
@@ -93,8 +93,8 @@ class SixgillOnPollConnector:
         self._connector.add_action_result(action_result)
 
         # Setting up the limit to the SixgillFeedClient which defaults to 2000
-        if CONTAINER_COUNT in param and param.get(CONTAINER_COUNT) < 2000:
-            self._limit = param.get(CONTAINER_COUNT)
+        if consts.CONTAINER_COUNT in param and param.get(consts.CONTAINER_COUNT) < 2000:
+            self._limit = param.get(consts.CONTAINER_COUNT)
         try:
             darkfeed_client = SixgillFeedClient(
                 self._sixgill_client_id,
@@ -118,7 +118,7 @@ class SixgillOnPollConnector:
             for indicator in indicator_object:
                 if sixgill.sixgill_utils.is_indicator(indicator):
                     self._indicator_id = sixgill_utils.sixgill_delimit_id(
-                        indicator.get(SIXGILL_FEED_ID)
+                        indicator.get(consts.SIXGILL_FEED_ID)
                     )
                     try:
                         indicator_list = self._sixgill_get_sixgill_pattern_type(indicator)
@@ -130,7 +130,7 @@ class SixgillOnPollConnector:
 
                     # Search the phantom if the indicator from API does exist in the phantom SOAR platform
                     # Retry search functionality for 5 times in case of a network issue
-                    for count in range(int(TRY_AGAIN)):
+                    for count in range(int(consts.TRY_AGAIN)):
                         try:
                             feed_dict = sixgill_utils.search_feed(self._indicator_id)
                             if len(feed_dict) > 0:

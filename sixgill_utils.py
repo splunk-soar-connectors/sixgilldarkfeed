@@ -8,7 +8,7 @@ import re
 
 import requests
 
-from sixgilldarkfeed_consts import *
+import sixgilldarkfeed_consts as consts
 
 
 class SixgillUtils:
@@ -19,7 +19,7 @@ class SixgillUtils:
         self._connector = connector
         config = connector.get_config()
 
-        self._headers = {"ph-auth-token": config[AUTH_TOKEN]}
+        self._headers = {"ph-auth-token": config[consts.AUTH_TOKEN]}
 
     def ds_to_phantom_severity_transform(self, severity):
         """
@@ -38,16 +38,18 @@ class SixgillUtils:
     def search_feed(self, indicator_id):
         feed_dict = dict()
         artifact_list = []
-        query_url = f"{self._connector._get_phantom_base_url()}{REST_ARTIFACT_API}{SOURCE_FEED_ID}'{indicator_id}'"
+        query_url = f"{self._connector._get_phantom_base_url()}{consts.REST_ARTIFACT_API}{consts.SOURCE_FEED_ID}'{indicator_id}'"
         search_indicator = requests.get(query_url, headers=self._headers, verify=False)
         if search_indicator is not None and search_indicator.status_code == 200:
             event_dict = search_indicator.json()
-            if event_dict.get(COUNT, 0) > 0:
-                for event in event_dict.get(DATA, []):
-                    if CONTAINER_ID in event and ARTIFACT_ID in event:
-                        artifact_list.append(event.get(ARTIFACT_ID))
-                        container_id = event.get(CONTAINER_ID)
-                feed_dict.update({CONTAINER: container_id, ARTIFACT_LIST: artifact_list})
+            if event_dict.get(consts.COUNT, 0) > 0:
+                for event in event_dict.get(consts.DATA, []):
+                    if consts.CONTAINER_ID in event and consts.ARTIFACT_ID in event:
+                        artifact_list.append(event.get(consts.ARTIFACT_ID))
+                        container_id = event.get(consts.CONTAINER_ID)
+                feed_dict.update(
+                    {consts.CONTAINER: container_id, consts.ARTIFACT_LIST: artifact_list}
+                )
             return feed_dict
         else:
             return feed_dict
@@ -56,7 +58,7 @@ class SixgillUtils:
         return indicator_id.split("--")[-1]
 
     def get_labels(self, indicator):
-        label_list = indicator.get(SIXGILL_LABELS, [])
+        label_list = indicator.get(consts.SIXGILL_LABELS, [])
         for index, label in enumerate(label_list):
             label = label.replace(" ", "-").replace("/", "-or-")
             label_list[index] = label
@@ -72,24 +74,24 @@ class SixgillUtils:
         sixgill_artifact,
         verify_ssl,
     ):
-        if CONTAINER in feed_dict:
-            container_id = feed_dict.get(CONTAINER)
-            for count in range(int(TRY_AGAIN)):
+        if consts.CONTAINER in feed_dict:
+            container_id = feed_dict.get(consts.CONTAINER)
+            for count in range(int(consts.TRY_AGAIN)):
                 update_container = sixgill_container.update_container(
                     container_id, prepare_container, verify_ssl
                 )
                 if update_container is not None and update_container.status_code == 200:
                     break
-            for artifact_id in feed_dict.get(ARTIFACT_LIST):
-                if SEVERTITY in prepare_container:
+            for artifact_id in feed_dict.get(consts.ARTIFACT_LIST):
+                if consts.SEVERTITY in prepare_container:
                     for indicator_dict in indicator_list:
                         prepare_artifact = sixgill_artifact.prepare_artifact(
                             container_id,
-                            prepare_container.get(SEVERTITY),
+                            prepare_container.get(consts.SEVERTITY),
                             indicator,
                             indicator_dict,
                         )
-                        for count in range(int(TRY_AGAIN)):
+                        for count in range(int(consts.TRY_AGAIN)):
                             update_artifact = sixgill_artifact.update_artifact(
                                 artifact_id, prepare_artifact, verify_ssl
                             )
@@ -98,15 +100,15 @@ class SixgillUtils:
 
     def delete_event(self, feed_dict, indicator, sixgill_container, sixgill_artifact, verify_ssl):
         # If the indicator includes a "revoked" = true flag, the indicator will get deleted from the phantom SOAR platform
-        if indicator.get(REVOKED, False) is TRUE and CONTAINER in feed_dict:
-            for artifact_id in feed_dict.get(ARTIFACT_LIST):
-                for count in range(int(TRY_AGAIN)):
+        if indicator.get(consts.REVOKED, False) is consts.TRUE and consts.CONTAINER in feed_dict:
+            for artifact_id in feed_dict.get(consts.ARTIFACT_LIST):
+                for count in range(int(consts.TRY_AGAIN)):
                     delete_artifact = sixgill_artifact.delete_artifact(artifact_id, verify_ssl)
                     if delete_artifact is not None and delete_artifact.status_code == 200:
                         break
-            for count in range(int(TRY_AGAIN)):
+            for count in range(int(consts.TRY_AGAIN)):
                 delete_container = sixgill_container.delete_container(
-                    feed_dict[CONTAINER], verify_ssl
+                    feed_dict[consts.CONTAINER], verify_ssl
                 )
                 if delete_container is not None and delete_container.status_code == 200:
                     break
@@ -153,11 +155,13 @@ class SixgillUtils:
         sixgill_utils = SixgillUtils(self._connector)
         indicator_list = sixgill_utils.sixgill_get_sixgill_pattern_type(indicator)
         for indicator_dict in indicator_list:
-            indicator_type = indicator_dict.get(SIXGILL_INDICATOR_TYPE)
+            indicator_type = indicator_dict.get(consts.SIXGILL_INDICATOR_TYPE)
             if indicator_type in ["MD5", "SHA-256", "SHA-1"]:
                 indicator_type = f"Hash - {indicator_type}"
             enrich_indicator_dict["indicator_type"] = indicator_type
-            enrich_indicator_dict["indicator_value"] = indicator_dict.get(SIXGILL_INDICATOR_VALUE)
+            enrich_indicator_dict["indicator_value"] = indicator_dict.get(
+                consts.SIXGILL_INDICATOR_VALUE
+            )
             enrich_indicator_dict["description"] = indicator.get("description")
             enrich_indicator_dict["labels"] = self.get_labels(indicator)
             enrich_indicator_dict["sixgill_actor"] = indicator.get("sixgill_actor")
@@ -168,7 +172,7 @@ class SixgillUtils:
                 "sixgill_post_virustotallink"
             )
             enrich_indicator_dict["sixgill_postid"] = (
-                f"https://portal.cybersixgill.com/#/search?q=_id:{indicator.get(SIXGILL_FEED_POSTID)}"
+                f"https://portal.cybersixgill.com/#/search?q=_id:{indicator.get(consts.SIXGILL_FEED_POSTID)}"
             )
             enrich_indicator_dict["sixgill_posttitle"] = indicator.get("sixgill_posttitle")
             enrich_indicator_dict["sixgill_source"] = indicator.get("sixgill_source")
@@ -189,26 +193,38 @@ class SixgillUtils:
 
     def get_mitre_vt_data(self, indicator):
         mitre_vt = dict()
-        if SIXGILL_FEED_EXTERNAL_REFERENCE in indicator:
-            for mitre in indicator.get(SIXGILL_FEED_EXTERNAL_REFERENCE):
+        if consts.SIXGILL_FEED_EXTERNAL_REFERENCE in indicator:
+            for mitre in indicator.get(consts.SIXGILL_FEED_EXTERNAL_REFERENCE):
                 if (
-                    SIXGILL_FEED_SOURCENAME in mitre
-                    and mitre.get(SIXGILL_FEED_SOURCENAME) == MITRE_ATTACK
+                    consts.SIXGILL_FEED_SOURCENAME in mitre
+                    and mitre.get(consts.SIXGILL_FEED_SOURCENAME) == consts.MITRE_ATTACK
                 ):
                     mitre_vt["Mitre_Pattern"] = {
-                        SIXGILL_MITRE_ATTACK_TATIC: mitre.get(MITRE_ATTACK_TATIC),
-                        SIXGILL_MITRE_ATTACK_TATIC_ID: mitre.get(MITRE_ATTACK_TATIC_ID),
-                        SIXGILL_MITRE_ATTACK_TATIC_URL: mitre.get(MITRE_ATTACK_TATIC_URL),
-                        SIXGILL_MITRE_ATTACK_TECHNIQUE: mitre.get(MITRE_ATTACK_TECHNIQUE),
-                        SIXGILL_MITRE_ATTACK_TECHNIQUE_ID: mitre.get(MITRE_ATTACK_TECHNIQUE_ID),
-                        SIXGILL_MITRE_ATTACK_TECHNIQUE_URL: mitre.get(MITRE_ATTACK_TECHNIQUE_URL),
+                        consts.SIXGILL_MITRE_ATTACK_TATIC: mitre.get(consts.MITRE_ATTACK_TATIC),
+                        consts.SIXGILL_MITRE_ATTACK_TATIC_ID: mitre.get(
+                            consts.MITRE_ATTACK_TATIC_ID
+                        ),
+                        consts.SIXGILL_MITRE_ATTACK_TATIC_URL: mitre.get(
+                            consts.MITRE_ATTACK_TATIC_URL
+                        ),
+                        consts.SIXGILL_MITRE_ATTACK_TECHNIQUE: mitre.get(
+                            consts.MITRE_ATTACK_TECHNIQUE
+                        ),
+                        consts.SIXGILL_MITRE_ATTACK_TECHNIQUE_ID: mitre.get(
+                            consts.MITRE_ATTACK_TECHNIQUE_ID
+                        ),
+                        consts.SIXGILL_MITRE_ATTACK_TECHNIQUE_URL: mitre.get(
+                            consts.MITRE_ATTACK_TECHNIQUE_URL
+                        ),
                     }
                 if (
-                    SIXGILL_FEED_SOURCENAME in mitre
-                    and mitre.get(SIXGILL_FEED_SOURCENAME) == VIRUSTOTAL
+                    consts.SIXGILL_FEED_SOURCENAME in mitre
+                    and mitre.get(consts.SIXGILL_FEED_SOURCENAME) == consts.VIRUSTOTAL
                 ):
                     mitre_vt["Virus_Total"] = {
-                        SIXGILL_VIRUSTOTAL_POSITIVE_RATE: mitre.get(VIRUSTOTAL_POSITIVE_RATE),
-                        SIXGILL_VIRUSTOTAL_URL: mitre.get(VIRUSTOTAL_URL),
+                        consts.SIXGILL_VIRUSTOTAL_POSITIVE_RATE: mitre.get(
+                            consts.VIRUSTOTAL_POSITIVE_RATE
+                        ),
+                        consts.SIXGILL_VIRUSTOTAL_URL: mitre.get(consts.VIRUSTOTAL_URL),
                     }
         return mitre_vt
