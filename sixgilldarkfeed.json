@@ -7,7 +7,15 @@
     "logo": "logo_sixgilldarkfeed.svg",
     "logo_dark": "logo_sixgilldarkfeed_dark.svg",
     "product_name": "Darkfeed",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
+    "pip313_dependencies": {
+        "wheel": [
+            {
+                "module": "sixgill_clients",
+                "input_file": "wheels/sixgill_clients-0.1.7-py2.py3-none-any.whl"
+            }
+        ]
+    },
     "product_version_regex": ".*",
     "publisher": "Sixgill",
     "license": "Copyright (c) 2021 Cybersixgill Ltd.",
@@ -15,7 +23,7 @@
     "utctime_updated": "2026-07-21T05:51:08.503120Z",
     "package_name": "phantom_sixgilldarkfeed",
     "main_module": "sixgilldarkfeed_connector.py",
-    "min_phantom_version": "4.9.39220",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "pip_dependencies": {
         "wheel": [
