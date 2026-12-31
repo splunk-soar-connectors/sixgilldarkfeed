@@ -1,7 +1,7 @@
 # Sixgill Darkfeed
 
 Publisher: Sixgill <br>
-Connector Version: 2.0.0 <br>
+Connector Version: 2.1.0 <br>
 Product Vendor: Sixgill <br>
 Product Name: Darkfeed <br>
 Minimum Product Version: 7.0.0
