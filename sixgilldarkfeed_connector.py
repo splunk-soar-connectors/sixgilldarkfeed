@@ -50,7 +50,7 @@ class SixgillDarkfeedConnector(BaseConnector):
             else:
                 error_code = consts.ERR_CODE_MSG
                 error_msg = consts.ERR_MSG_UNAVAILABLE
-        except:
+        except BaseException:
             error_code = consts.ERR_CODE_MSG
             error_msg = consts.ERR_MSG_UNAVAILABLE
 
@@ -59,7 +59,7 @@ class SixgillDarkfeedConnector(BaseConnector):
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
-        except:
+        except BaseException:
             self.debug_print(consts.PARSE_ERR_MSG)
             error_text = consts.PARSE_ERR_MSG
 

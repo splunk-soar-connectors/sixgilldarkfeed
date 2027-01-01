@@ -122,7 +122,7 @@ class SixgillOnPollConnector:
                     )
                     try:
                         indicator_list = self._sixgill_get_sixgill_pattern_type(indicator)
-                    except:
+                    except BaseException:
                         self._connector.debug_print(
                             "Error occurred while processing sixgill indicator"
                         )
@@ -135,7 +135,7 @@ class SixgillOnPollConnector:
                             feed_dict = sixgill_utils.search_feed(self._indicator_id)
                             if len(feed_dict) > 0:
                                 break
-                        except:
+                        except BaseException:
                             self._connector.debug_print(
                                 "Error occurred while searching for the feed"
                             )
@@ -160,7 +160,7 @@ class SixgillOnPollConnector:
                                 sixgill_artifact,
                                 self._verify_ssl,
                             )
-                        except:
+                        except BaseException:
                             self._connector.debug_print(
                                 "Error occurred while deleting or updating the event"
                             )
@@ -171,7 +171,7 @@ class SixgillOnPollConnector:
                             container_status, container_message, container_id = (
                                 self._connector.save_container(container)
                             )
-                        except:
+                        except BaseException:
                             self._connector.debug_print(
                                 "Error occurred while creating the container"
                             )
@@ -188,7 +188,7 @@ class SixgillOnPollConnector:
                                     artifact_status, artifact_message, artifact_id_list = (
                                         self._connector.save_artifacts(artifacts)
                                     )
-                                except:
+                                except BaseException:
                                     self._connector.debug_print(
                                         "Error occurred while creating the artifact"
                                     )
