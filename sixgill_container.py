@@ -1,4 +1,4 @@
-# File: sixgill_container.py
+# This source file is sixgill_container.py.
 #
 # Copyright (c) 2021 Cybersixgill Ltd.
 #
@@ -22,7 +22,6 @@ class SixgillContainer:
 
         self._container_label = config["ingest"]["container_label"]
         self._headers = {"ph-auth-token": config[consts.AUTH_TOKEN]}
-        # self._headers = {"ph-auth-token": AUTH_TOKEN}
 
     def prepare_container(self, indicator):
         """

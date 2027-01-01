@@ -1,4 +1,4 @@
-# File: sixgill_on_poll_connector.py
+# This source file is sixgill_on_poll_connector.py.
 #
 # Copyright (c) 2021 Cybersixgill Ltd.
 #

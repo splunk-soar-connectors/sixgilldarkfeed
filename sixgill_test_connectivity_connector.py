@@ -1,4 +1,4 @@
-# File: sixgill_test_connectivity_connector.py
+# This source file is sixgill_test_connectivity_connector.py.
 #
 # Copyright (c) 2021 Cybersixgill Ltd.
 #

@@ -1,4 +1,4 @@
-# File: sixgill_artifact.py
+# This source file is sixgill_artifact.py.
 #
 # Copyright (c) 2021 Cybersixgill Ltd.
 #

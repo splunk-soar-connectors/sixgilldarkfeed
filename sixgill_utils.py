@@ -1,4 +1,4 @@
-# File: sixgill_utils.py
+# This source file is sixgill_utils.py.
 #
 # Copyright (c) 2021 Cybersixgill Ltd.
 #

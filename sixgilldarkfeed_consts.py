@@ -1,4 +1,4 @@
-# File: sixgilldarkfeed_consts.py
+# This source file is sixgilldarkfeed_consts.py.
 #
 # Copyright (c) 2021 Cybersixgill Ltd.
 #

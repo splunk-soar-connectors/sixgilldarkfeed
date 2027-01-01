@@ -1,4 +1,4 @@
-# File: sixgill_reputation.py
+# This source file is sixgill_reputation.py.
 #
 # Copyright (c) 2021 Cybersixgill Ltd.
 #

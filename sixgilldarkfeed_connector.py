@@ -1,4 +1,4 @@
-# File: sixgilldarkfeed_connector.py
+# This source file is sixgilldarkfeed_connector.py.
 #
 # Copyright (c) 2021 Cybersixgill Ltd.
 #
